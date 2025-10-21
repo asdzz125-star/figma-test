@@ -1,4 +1,5 @@
-import svgPaths from "./svg-dmwtmzrh8v";
+import { useState, useEffect } from "react";
+import svgPaths from "./svg-fwwsd0bmep";
 import imgRectangle1 from "figma:asset/b3f5cbd9669dfee249a1d1db3cb53bfc5403c907.png";
 import imgThumb from "figma:asset/e5786730bc25909893b6b034a92504a619961fee.png";
 import imgThumb1 from "figma:asset/6ecc55b2f6b4df999a9dd80e77413da1a86b78f4.png";
@@ -28,51 +29,63 @@ function Frame17() {
   );
 }
 
-function Component2() {
+function Component2({ isActive, onClick }: { isActive: boolean; onClick: () => void }) {
   return (
-    <div className="h-[15px] relative shrink-0 w-[40px]" data-name="Component 2">
-      <div className="absolute bg-[#ffcc00] inset-0 rounded-[15px]" />
-    </div>
+    <button 
+      onClick={onClick}
+      className="h-[15px] relative shrink-0 cursor-pointer transition-all duration-300" 
+      style={{ width: isActive ? '40px' : '15px' }}
+      data-name="Component 2"
+    >
+      <div className={`absolute inset-0 rounded-[15px] transition-colors duration-300 ${isActive ? 'bg-[#ffcc00]' : 'bg-[#d9d9d9]'}`} />
+    </button>
   );
 }
 
-function Component3() {
+function Frame16({ currentSlide, onSlideChange }: { currentSlide: number; onSlideChange: (index: number) => void }) {
   return (
-    <div className="relative shrink-0 size-[15px]" data-name="Component 3">
-      <div className="absolute bg-[#d9d9d9] inset-0 rounded-[15px]" />
-    </div>
-  );
-}
-
-function Component4() {
-  return (
-    <div className="relative shrink-0 size-[15px]" data-name="Component 4">
-      <div className="absolute bg-[#d9d9d9] inset-0 rounded-[15px]" />
-    </div>
-  );
-}
-
-function Frame16() {
-  return (
-    <div className="absolute content-stretch flex gap-[16px] inset-[91.45%_45.99%_6.58%_48.7%] items-center">
-      <Component2 />
-      <Component3 />
-      <Component4 />
+    <div className="absolute content-stretch flex gap-[16px] inset-[91.45%_45.99%_6.58%_48.7%] items-center z-10">
+      {[0, 1, 2].map((index) => (
+        <Component2 key={index} isActive={currentSlide === index} onClick={() => onSlideChange(index)} />
+      ))}
     </div>
   );
 }
 
 function Spot() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  
+  const slides = [
+    imgRectangle1,
+    "https://images.unsplash.com/photo-1630283017802-785b7aff9aac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBvZmZpY2UlMjB3b3Jrc3BhY2V8ZW58MXx8fHwxNzYwOTUwNzQwfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+    "https://images.unsplash.com/photo-1738676524296-364cf18900a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjcmVhdGl2ZSUyMGRlc2lnbiUyMHN0dWRpb3xlbnwxfHx8fDE3NjA5NDEyNDR8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+  ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 5000);
+
+    return () => clearInterval(timer);
+  }, [slides.length]);
+
   return (
     <div className="h-[760px] relative shrink-0 w-full" data-name="spot">
       <div className="absolute inset-0">
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
-          <div className="absolute bg-black inset-0" />
-          <img alt="" className="absolute max-w-none object-50%-50% object-cover size-full" src={imgRectangle1} />
+          <div className="absolute bg-black inset-0 opacity-40" />
+          {slides.map((slide, index) => (
+            <img 
+              key={index}
+              alt="" 
+              className={`absolute max-w-none object-50%-50% object-cover size-full transition-opacity duration-1000 ${currentSlide === index ? 'opacity-100' : 'opacity-0'}`}
+              src={slide} 
+            />
+          ))}
         </div>
       </div>
       <Frame17 />
-      <Frame16 />
+      <Frame16 currentSlide={currentSlide} onSlideChange={setCurrentSlide} />
     </div>
   );
 }
@@ -377,7 +390,11 @@ function Component8() {
   return (
     <div className="h-[54px] relative shrink-0 w-full" data-name="Component 8">
       <div className="absolute bg-white inset-0" />
-      <p className="absolute font-['Inter:Medium',_sans-serif] font-medium leading-[normal] left-[67.5px] not-italic text-[#a4a4a4] text-[16px] text-center text-nowrap top-[18px] tracking-[-0.8px] translate-x-[-50%] uppercase whitespace-pre">YOUR NAME ?</p>
+      <input 
+        type="text"
+        placeholder="YOUR NAME ?"
+        className="absolute inset-0 font-['Inter:Medium',_sans-serif] font-medium leading-[normal] px-[20px] not-italic text-[#a4a4a4] text-[16px] tracking-[-0.8px] uppercase bg-transparent outline-none"
+      />
     </div>
   );
 }
@@ -386,7 +403,11 @@ function Component9() {
   return (
     <div className="h-[54px] relative shrink-0 w-full" data-name="Component 9">
       <div className="absolute bg-white inset-0" />
-      <p className="absolute font-['Inter:Medium',_sans-serif] font-medium leading-[normal] left-[67px] not-italic text-[#a4a4a4] text-[16px] text-center text-nowrap top-[18px] tracking-[-0.8px] translate-x-[-50%] uppercase whitespace-pre">YOUR EMAIL?</p>
+      <input 
+        type="email"
+        placeholder="YOUR EMAIL?"
+        className="absolute inset-0 font-['Inter:Medium',_sans-serif] font-medium leading-[normal] px-[20px] not-italic text-[#a4a4a4] text-[16px] tracking-[-0.8px] uppercase bg-transparent outline-none"
+      />
     </div>
   );
 }
@@ -395,7 +416,11 @@ function Component10() {
   return (
     <div className="h-[54px] relative shrink-0 w-full" data-name="Component 10">
       <div className="absolute bg-white inset-0" />
-      <p className="absolute font-['Inter:Medium',_sans-serif] font-medium leading-[normal] left-[67px] not-italic text-[#a4a4a4] text-[16px] text-center text-nowrap top-[18px] tracking-[-0.8px] translate-x-[-50%] uppercase whitespace-pre">YOUR PHONE.?</p>
+      <input 
+        type="tel"
+        placeholder="YOUR PHONE.?"
+        className="absolute inset-0 font-['Inter:Medium',_sans-serif] font-medium leading-[normal] px-[20px] not-italic text-[#a4a4a4] text-[16px] tracking-[-0.8px] uppercase bg-transparent outline-none"
+      />
     </div>
   );
 }
@@ -404,14 +429,17 @@ function Component11() {
   return (
     <div className="h-[243px] relative shrink-0 w-full" data-name="Component 11">
       <div className="absolute bg-white inset-0" />
-      <p className="absolute font-['Inter:Medium',_sans-serif] font-medium leading-[normal] left-[67px] not-italic text-[#a4a4a4] text-[16px] text-center text-nowrap top-[18px] tracking-[-0.8px] translate-x-[-50%] uppercase whitespace-pre">YOUR PHONE.?</p>
+      <textarea 
+        placeholder="YOUR MESSAGE?"
+        className="absolute inset-0 font-['Inter:Medium',_sans-serif] font-medium leading-[normal] p-[20px] not-italic text-[#a4a4a4] text-[16px] tracking-[-0.8px] uppercase bg-transparent outline-none resize-none"
+      />
     </div>
   );
 }
 
 function BtnMore1() {
   return (
-    <div className="bg-[#ffc800] h-[52px] relative rounded-[6px] shrink-0 w-full" data-name="btn-more">
+    <button className="bg-[#ffc800] h-[52px] relative rounded-[6px] shrink-0 w-full hover:bg-[#e6b500] transition-colors" data-name="btn-more">
       <div className="flex flex-row items-center justify-center size-full">
         <div className="box-border content-stretch flex gap-[10px] h-[52px] items-center justify-center px-[30px] py-[14px] relative w-full">
           <div className="flex flex-col font-['Montserrat:Bold',_sans-serif] font-bold justify-center leading-[0] relative shrink-0 text-[16px] text-black text-center text-nowrap uppercase">
@@ -419,7 +447,7 @@ function BtnMore1() {
           </div>
         </div>
       </div>
-    </div>
+    </button>
   );
 }
 
@@ -473,40 +501,40 @@ function Contact() {
 
 function FootSns() {
   return (
-    <div className="[grid-area:1_/_1] ml-0 mt-0 relative size-[45px]" data-name="foot-sns">
+    <button className="[grid-area:1_/_1] ml-0 mt-0 relative size-[45px] cursor-pointer hover:opacity-80 transition-opacity" data-name="foot-sns">
       <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 45 45">
         <g id="foot-sns">
           <circle cx="22.5" cy="22.5" fill="var(--fill-0, black)" id="Ellipse 8" r="22.5" />
           <path d={svgPaths.p720ad00} fill="var(--fill-0, white)" id="Vector" />
         </g>
       </svg>
-    </div>
+    </button>
   );
 }
 
 function FootSns1() {
   return (
-    <div className="[grid-area:1_/_1] ml-[51px] mt-0 relative size-[45px]" data-name="foot-sns">
+    <button className="[grid-area:1_/_1] ml-[51px] mt-0 relative size-[45px] cursor-pointer hover:opacity-80 transition-opacity" data-name="foot-sns">
       <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 45 45">
         <g id="foot-sns">
           <circle cx="22.5" cy="22.5" fill="var(--fill-0, black)" id="Ellipse 8" r="22.5" />
           <path d={svgPaths.pf377b80} fill="var(--fill-0, white)" id="Vector" />
         </g>
       </svg>
-    </div>
+    </button>
   );
 }
 
 function FootSns2() {
   return (
-    <div className="[grid-area:1_/_1] ml-[102px] mt-0 relative size-[45px]" data-name="foot-sns">
+    <button className="[grid-area:1_/_1] ml-[102px] mt-0 relative size-[45px] cursor-pointer hover:opacity-80 transition-opacity" data-name="foot-sns">
       <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 45 45">
         <g id="foot-sns">
           <circle cx="22.5" cy="22.5" fill="var(--fill-0, black)" id="Ellipse 8" r="22.5" />
           <path d={svgPaths.pc5a8d00} fill="var(--fill-0, white)" id="Vector" />
         </g>
       </svg>
-    </div>
+    </button>
   );
 }
 
@@ -562,11 +590,11 @@ function Sub11() {
   );
 }
 
-function Frame5() {
+function Frame5({ isOpen }: { isOpen: boolean }) {
   return (
-    <div className="bg-[#ffcc00] h-0 relative shrink-0 w-full">
+    <div className={`bg-[#ffcc00] relative shrink-0 w-full transition-all duration-300 overflow-hidden ${isOpen ? 'h-auto' : 'h-0'}`}>
       <div className="overflow-clip rounded-[inherit] size-full">
-        <div className="box-border content-stretch flex flex-col gap-[4px] h-0 items-start p-[20px] relative w-full">
+        <div className="box-border content-stretch flex flex-col gap-[4px] items-start p-[20px] relative w-full">
           <Sub11 />
         </div>
       </div>
@@ -575,10 +603,15 @@ function Frame5() {
 }
 
 function Frame11() {
+  const [isOpen, setIsOpen] = useState(false);
+  
   return (
-    <button className="box-border content-stretch flex flex-col gap-[9px] items-center overflow-visible p-0 relative shrink-0 w-[77px]">
+    <button 
+      className="box-border content-stretch flex flex-col gap-[9px] items-center overflow-visible p-0 relative shrink-0 w-[77px]"
+      onClick={() => setIsOpen(!isOpen)}
+    >
       <About1 />
-      <Frame5 />
+      <Frame5 isOpen={isOpen} />
     </button>
   );
 }
@@ -607,11 +640,11 @@ function Sub13() {
   );
 }
 
-function Frame6() {
+function Frame6({ isOpen }: { isOpen: boolean }) {
   return (
-    <div className="bg-[#ffcc00] h-0 relative shrink-0 w-full">
+    <div className={`bg-[#ffcc00] relative shrink-0 w-full transition-all duration-300 overflow-hidden ${isOpen ? 'h-auto' : 'h-0'}`}>
       <div className="overflow-clip rounded-[inherit] size-full">
-        <div className="box-border content-stretch flex flex-col gap-[4px] h-0 items-start p-[20px] relative w-full">
+        <div className="box-border content-stretch flex flex-col gap-[4px] items-start p-[20px] relative w-full">
           <Sub12 />
           {[...Array(2).keys()].map((_, i) => (
             <Sub13 key={i} />
@@ -623,10 +656,15 @@ function Frame6() {
 }
 
 function Frame12() {
+  const [isOpen, setIsOpen] = useState(false);
+  
   return (
-    <button className="box-border content-stretch flex flex-col gap-[9px] items-center overflow-visible p-0 relative shrink-0 w-[77px]">
+    <button 
+      className="box-border content-stretch flex flex-col gap-[9px] items-center overflow-visible p-0 relative shrink-0 w-[77px]"
+      onClick={() => setIsOpen(!isOpen)}
+    >
       <About2 />
-      <Frame6 />
+      <Frame6 isOpen={isOpen} />
     </button>
   );
 }
@@ -655,11 +693,11 @@ function Sub16() {
   );
 }
 
-function Frame7() {
+function Frame7({ isOpen }: { isOpen: boolean }) {
   return (
-    <div className="bg-[#ffcc00] h-0 relative shrink-0 w-full">
+    <div className={`bg-[#ffcc00] relative shrink-0 w-full transition-all duration-300 overflow-hidden ${isOpen ? 'h-auto' : 'h-0'}`}>
       <div className="overflow-clip rounded-[inherit] size-full">
-        <div className="box-border content-stretch flex flex-col gap-[4px] h-0 items-start p-[20px] relative w-full">
+        <div className="box-border content-stretch flex flex-col gap-[4px] items-start p-[20px] relative w-full">
           <Sub15 />
           {[...Array(2).keys()].map((_, i) => (
             <Sub16 key={i} />
@@ -671,10 +709,15 @@ function Frame7() {
 }
 
 function Frame13() {
+  const [isOpen, setIsOpen] = useState(false);
+  
   return (
-    <button className="box-border content-stretch flex flex-col gap-[9px] items-center overflow-visible p-0 relative shrink-0 w-[77px]">
+    <button 
+      className="box-border content-stretch flex flex-col gap-[9px] items-center overflow-visible p-0 relative shrink-0 w-[77px]"
+      onClick={() => setIsOpen(!isOpen)}
+    >
       <About3 />
-      <Frame7 />
+      <Frame7 isOpen={isOpen} />
     </button>
   );
 }
@@ -691,7 +734,7 @@ function Frame14() {
 
 function Header() {
   return (
-    <div className="absolute content-stretch flex items-start justify-between left-[310px] top-[68px] w-[1300px]" data-name="header">
+    <div className="absolute content-stretch flex items-start justify-between left-[310px] top-[68px] w-[1300px] z-20" data-name="header">
       <p className="font-['Inter:Bold',_sans-serif] font-bold leading-[normal] not-italic relative shrink-0 text-[32px] text-nowrap text-white tracking-[-1.6px] uppercase whitespace-pre">Figma</p>
       <Frame14 />
     </div>

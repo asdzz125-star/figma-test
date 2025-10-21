@@ -1,7 +1,7 @@
 
-  # Build with HTML CSS JS
+  # Pure HTML CSS JS Coding
 
-  This is a code bundle for Build with HTML CSS JS. The original project is available at https://www.figma.com/design/t2TluorDK1qMuVDu6dRXGm/Build-with-HTML-CSS-JS.
+  This is a code bundle for Pure HTML CSS JS Coding. The original project is available at https://www.figma.com/design/YdkVfVE0wiuxRpNAc9KFk2/Pure-HTML-CSS-JS-Coding.
 
   ## Running the code
 

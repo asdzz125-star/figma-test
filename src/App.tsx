@@ -1,6 +1,5 @@
+import Desktop2 from "./imports/Desktop2";
+
 export default function App() {
-  return (
-    <div className="size-full flex items-center justify-center">
-    </div>
-  );
+  return <Desktop2 />;
 }
